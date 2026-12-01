@@ -1,11 +1,12 @@
 ///|
+#derive(Debug)
 pub(all) enum Value {
   Number(Int32)
   Boolean(Bool)
   Symbol(String)
   Function(Array[String], Sexp, Env)
   BuiltinFunction(String)
-} derive(Debug)
+}
 
 ///|
 pub extend Value with @debug.Debug::{to_repr}
@@ -25,9 +26,10 @@ pub impl ToJson for Value with fn to_json(self) {
 pub extend Value with ToJson::{to_json}
 
 ///|
+#derive(Debug)
 pub struct Env {
   mut inner : @sorted_map.SortedMap[String, Value]
-} derive(Debug)
+}
 
 ///|
 pub extend Env with @debug.Debug::{to_repr}
@@ -40,7 +42,7 @@ pub extend Env with @debug.Debug::{to_repr}
 ///|
 fn Env::set(self : Env, key : String, value : Value) -> Unit {
   // Persistent map update: mutate the cell to point to the new map
-  self.inner = self.inner.add(key, value)
+  self.inner = self.inner.insert(key, value)
 }
 
 ///|
@@ -54,20 +56,21 @@ fn Env::fork(self : Env) -> Env {
 }
 
 ///|
+#derive(Debug)
 priv suberror EvalError {
   // NotAList(String)
   UnboundSymbol(String)
   NotAFunction(String)
   WrongArgumentCount(String)
   TypeError(String)
-} derive(Debug)
+}
 
 ///|
 extend EvalError with @debug.Debug::{to_repr}
 
 ///|
 pub fn Env::builtin() -> Self {
-  let env = { inner: @sorted_map.SortedMap::new(), }
+  let env = { inner: @sorted_map.SortedMap::empty(), }
   env.set(".", BuiltinFunction("dummy"))
   env.set("+", BuiltinFunction("+"))
   env.set("-", BuiltinFunction("-"))
