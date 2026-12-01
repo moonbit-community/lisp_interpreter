@@ -12,6 +12,4 @@ keywords = [ ]
 
 description = ""
 
-options(
-  "alert-list": "+test_import_all",
-)
+warnings = "+test_unqualified_package"

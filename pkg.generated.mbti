@@ -4,6 +4,7 @@ package "bobzhang/lisp_interpreter"
 import {
   "moonbitlang/core/debug",
   "moonbitlang/core/immut/sorted_map",
+  "moonbitlang/core/json",
 }
 
 // Values
@@ -14,52 +15,56 @@ pub fn evaluate(Sexp) -> Value raise
 pub fn parse_sexp(String) -> Sexp raise
 
 // Errors
+#derive(@debug.Debug, @json.ToJson)
 pub suberror ParseError {
   UnmatchedParens(String)
   UnexpectedParens(String)
   UnexpectedEOF
-} derive(ToJson, @debug.Debug)
+}
 pub fn ParseError::output(Self, &Logger) -> Unit
-pub fn ParseError::to_json(Self) -> Json
+pub fn ParseError::to_json(Self) -> @json.Json
 pub fn ParseError::to_repr(Self) -> @debug.Repr
 pub fn ParseError::to_string(Self) -> String
 pub impl Show for ParseError
 
 // Types and methods
+#derive(@debug.Debug)
 pub struct Env {
   mut inner : @sorted_map.SortedMap[String, Value]
-} derive(@debug.Debug)
+}
 pub fn Env::builtin() -> Self
 pub fn Env::output(Self, &Logger) -> Unit
 pub fn Env::to_repr(Self) -> @debug.Repr
 pub fn Env::to_string(Self) -> String
 pub impl Show for Env
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) enum Sexp {
   Atom(String)
   List(Array[Sexp])
-} derive(Eq, ToJson, @debug.Debug)
+}
 pub fn Sexp::equal(Self, Self) -> Bool
 pub fn Sexp::not_equal(Self, Self) -> Bool
 pub fn Sexp::output(Self, &Logger) -> Unit
-pub fn Sexp::to_json(Self) -> Json
+pub fn Sexp::to_json(Self) -> @json.Json
 pub fn Sexp::to_repr(Self) -> @debug.Repr
 pub fn Sexp::to_string(Self) -> String
 pub impl Show for Sexp
 
+#derive(@debug.Debug)
 pub(all) enum Value {
   Number(Int32)
   Boolean(Bool)
   Symbol(String)
   Function(Array[String], Sexp, Env)
   BuiltinFunction(String)
-} derive(@debug.Debug)
+}
 pub fn Value::output(Self, &Logger) -> Unit
-pub fn Value::to_json(Self) -> Json
+pub fn Value::to_json(Self) -> @json.Json
 pub fn Value::to_repr(Self) -> @debug.Repr
 pub fn Value::to_string(Self) -> String
 pub impl Show for Value
-pub impl ToJson for Value
+pub impl @json.ToJson for Value
 
 // Type aliases
 

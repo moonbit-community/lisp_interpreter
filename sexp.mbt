@@ -1,8 +1,9 @@
 ///|
+#derive(Debug, Eq, ToJson)
 pub(all) enum Sexp {
   Atom(String)
   List(Array[Sexp])
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
 pub extend Sexp with @debug.Debug::{to_repr}
@@ -22,11 +23,12 @@ pub extend Sexp with ToJson::{to_json}
 /// Figure out the `pub`/abstract meaning of suberror
 /// This generally makes sense but doesnot make sense for suberror since
 /// It is an existential type
+#derive(Debug, ToJson)
 pub suberror ParseError {
   UnmatchedParens(String)
   UnexpectedParens(String)
   UnexpectedEOF
-} derive(Debug, ToJson)
+}
 
 ///|
 pub extend ParseError with @debug.Debug::{to_repr}
