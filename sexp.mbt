@@ -102,7 +102,7 @@ fn Lexer::new(input : String) -> Lexer {
 fn Lexer::view(self : Lexer) -> StringView {
   let input = self.input
   let pos = self.pos
-  input.clamped_view(start=pos)
+  input[pos:]
 }
 
 ///|
@@ -112,10 +112,7 @@ fn Lexer::update_view(self : Lexer, view : StringView) -> Unit {
 
 ///|
 fn Lexer::update_view_with_token(self : Lexer, view : StringView) -> String {
-  let consumed = self.input.clamped_view(
-    start=self.pos,
-    end=view.start_offset(),
-  )
+  let consumed = self.input[self.pos:view.start_offset()]
   self.pos = view.start_offset()
   consumed.to_owned()
 }
